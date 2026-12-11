@@ -11,6 +11,7 @@ ARG TAILSCALE_VERSION="v1.106.4"
 RUN \
     apk add --no-cache \
         bind-tools \
+        busctl \
         dnsmasq \
         ethtool \
         ipcalc \
@@ -18,13 +19,9 @@ RUN \
         iptables \
         nginx \
         coreutils \
-        networkmanager \
     \
     && ln -sf /sbin/xtables-nft-multi /sbin/ip6tables \
     && ln -sf /sbin/xtables-nft-multi /sbin/iptables \
-    \
-    && rm -f -r \
-        /usr/lib/NetworkManager/dispatcher.d \
     \
     && if [ "${BUILD_ARCH}" = "aarch64" ]; then ARCH="arm64"; fi \
     && if [ "${BUILD_ARCH}" = "amd64" ]; then ARCH="amd64"; fi \
