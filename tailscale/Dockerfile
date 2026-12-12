@@ -7,18 +7,19 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
 ARG BUILD_ARCH=amd64
-ARG TAILSCALE_VERSION="v1.106.4"
+ARG TAILSCALE_VERSION="v1.106.5"
 RUN \
     apk add --no-cache \
         bind-tools \
         busctl \
+        coreutils \
         dnsmasq \
         ethtool \
         ipcalc \
         iproute2 \
         iptables \
         nginx \
-        coreutils \
+        socat \
     \
     && ln -sf /sbin/xtables-nft-multi /sbin/ip6tables \
     && ln -sf /sbin/xtables-nft-multi /sbin/iptables \
